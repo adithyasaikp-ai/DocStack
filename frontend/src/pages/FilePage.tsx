@@ -11,6 +11,7 @@ const current = versions.find((entry) => entry.current) ?? versions[0];
 
 export default function FilePage() {
   const { files } = useWorkshopItems();
+
   // This route belongs to the proposal even when its display name changes.
   const file = files.find((item) => item.id === "event-proposal");
   const [selected, setSelected] = useState(current.version);
@@ -47,13 +48,18 @@ export default function FilePage() {
                     v{current.version} · Current
                   </span>
                 </div>
+
                 <div className="flex flex-wrap gap-x-4 gap-y-1 [overflow-wrap:anywhere]">
                   <span>Location: {currentWorkspace.name} / {workshopRepository.name}</span>
                   <span>Type: {file.type}</span>
                   <span>Size: {formatSize(file.sizeBytes)}</span>
                 </div>
-                <p className="mt-1">Updated: {file.updatedAt} by {file.updatedBy}</p>
+
+                <p className="mt-1">
+                  Updated: {file.updatedAt} by {file.updatedBy}
+                </p>
               </div>
+
               <a
                 download={file.name}
                 href={`data:text/plain;charset=utf-8,${encodeURIComponent(current.content)}`}
@@ -65,23 +71,45 @@ export default function FilePage() {
             </header>
 
             <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(19rem,1fr)]">
-              <section aria-labelledby="preview-title" className="min-w-0 overflow-hidden rounded-2xl border border-outline bg-surface">
+              <section
+                aria-labelledby="preview-title"
+                className="min-w-0 overflow-hidden rounded-2xl border border-outline bg-surface"
+              >
                 <div className="flex flex-wrap items-center gap-3 border-b border-outline-subtle bg-linear-to-r from-secondary-container/35 to-surface px-4 py-4 sm:px-6">
-                  <h2 id="preview-title" className="text-title">Document Preview</h2>
-                  <span role="status" className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-container px-3 py-1 text-label-md text-on-secondary-container">
+                  <h2 id="preview-title" className="text-title">
+                    Document Preview
+                  </h2>
+
+                  <span
+                    role="status"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-secondary-border bg-secondary-container px-3 py-1 text-label-md text-on-secondary-container"
+                  >
                     <Icon name="visibility" className="text-[16px]" />
                     Viewing v{preview.version}
                   </span>
-                  <span className="ml-auto text-xs text-on-surface-muted">UTF-8 Plain Text</span>
+
+                  <span className="ml-auto text-xs text-on-surface-muted">
+                    UTF-8 Plain Text
+                  </span>
                 </div>
-                <pre className="whitespace-pre-wrap px-4 py-6 font-mono text-sm leading-7 text-on-surface [overflow-wrap:anywhere] sm:p-6">{preview.content.split("\n").map((line, index) => (
+
+                <pre className="whitespace-pre-wrap px-4 py-6 font-mono text-sm leading-7 text-on-surface [overflow-wrap:anywhere] sm:p-6">{preview.content.split("\n").map((line, index, lines) => (
                   <span key={index} className="flex">
-                    <span aria-hidden="true" className="mr-4 w-5 shrink-0 select-none text-right text-on-surface-muted">{index + 1}</span>
-                    <span className="min-w-0">{line}</span>
+                    <span
+                      aria-hidden="true"
+                      className="mr-4 w-5 shrink-0 select-none text-right text-on-surface-muted"
+                    >
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0">
+                      {line}{index < lines.length - 1 ? "\n" : ""}
+                    </span>
                   </span>
                 ))}</pre>
+
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-subtle px-4 py-3 text-label-md text-on-surface-muted sm:px-6">
                   <span>{preview.date}</span>
+
                   {preview.current ? (
                     <span className="inline-flex items-center gap-1.5 text-primary">
                       <Icon name="check_circle" className="text-[16px]" />
@@ -99,7 +127,10 @@ export default function FilePage() {
                 </div>
               </section>
 
-              <VersionHistory selectedVersion={preview.version} onVersionSelect={setSelected} />
+              <VersionHistory
+                selectedVersion={preview.version}
+                onVersionSelect={setSelected}
+              />
             </div>
           </>
         )}
