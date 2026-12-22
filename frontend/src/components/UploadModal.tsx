@@ -244,6 +244,9 @@ export default function UploadModal({
                 </span>{" "}
                 from your device
               </p>
+              <p className="mt-2 text-label-md text-on-surface-muted">
+                Only one file can be uploaded at a time.
+              </p>
             </div>
           </button>
         )}
